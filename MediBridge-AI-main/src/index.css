@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 200 20% 98%;
+    --foreground: 210 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 30% 15%;
+
+    --primary: 200 80% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 152 55% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 200 15% 93%;
+    --muted-foreground: 210 10% 45%;
+
+    --accent: 152 40% 92%;
+    --accent-foreground: 152 55% 25%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 15% 88%;
+    --input: 200 15% 88%;
+    --ring: 200 80% 45%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 200 25% 97%;
+    --sidebar-foreground: 210 20% 25%;
+    --sidebar-primary: 200 80% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 30% 92%;
+    --sidebar-accent-foreground: 200 80% 35%;
+    --sidebar-border: 200 15% 90%;
+    --sidebar-ring: 200 80% 45%;
+
+    /* Custom tokens */
+    --health-blue: 200 80% 45%;
+    --health-green: 152 55% 45%;
+    --health-light-blue: 200 60% 95%;
+    --health-light-green: 152 40% 93%;
+    --health-orange: 30 90% 55%;
+    --health-red: 0 72% 55%;
+    --health-purple: 260 50% 55%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(200 80% 45%), hsl(152 55% 45%));
+    --gradient-hero: linear-gradient(160deg, hsl(200 60% 95%), hsl(152 40% 93%));
+    --shadow-card: 0 2px 12px -2px hsl(200 30% 50% / 0.1);
+    --shadow-elevated: 0 8px 30px -8px hsl(200 30% 50% / 0.15);
+  }
+
+  .dark {
+    --background: 210 30% 8%;
+    --foreground: 200 15% 92%;
+    --card: 210 25% 12%;
+    --card-foreground: 200 15% 92%;
+    --popover: 210 25% 12%;
+    --popover-foreground: 200 15% 92%;
+    --primary: 200 75% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 50% 40%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 20% 18%;
+    --muted-foreground: 200 10% 60%;
+    --accent: 152 30% 18%;
+    --accent-foreground: 152 40% 70%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 20% 20%;
+    --input: 210 20% 20%;
+    --ring: 200 75% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .health-gradient-bg {
+    background: var(--gradient-primary);
+  }
+  .health-gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .health-card {
+    @apply bg-card rounded-2xl border shadow-sm transition-all duration-200;
+    box-shadow: var(--shadow-card);
+  }
+  .health-card:hover {
+    box-shadow: var(--shadow-elevated);
+  }
+  .health-hero-bg {
+    background: var(--gradient-hero);
+  }
+}
